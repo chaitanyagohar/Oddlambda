@@ -49,7 +49,7 @@ const ServicesPage = () => {
       id: "02",
       slug: "brand-ecosystem",
       name: "Brand Ecosystem",
-      priceINR: "₹22,999",
+      priceINR: "₹19,999",
       priceUSD: "$300",
       type: "Corporate / SaaS Website",
       description:
@@ -77,7 +77,7 @@ const ServicesPage = () => {
       id: "03",
       slug: "commerce-scale",
       name: "Commerce Scale",
-      priceINR: "₹32,999",
+      priceINR: "₹29,999",
       priceUSD: "$450",
       type: "Custom E-commerce",
       description:
@@ -665,4 +665,4 @@ const ServicesPage = () => {
   );
 };
 
-export default ServicesPage;
+export default ServicesPage;
