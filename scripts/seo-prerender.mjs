@@ -4,8 +4,9 @@
 // Vite builds ONE index.html for the whole single-page app, so without this
 // every URL would show Google/WhatsApp/LinkedIn the homepage title & preview.
 // This script takes dist/index.html and writes a copy per route with that
-// route's own <title>, description, canonical, Open Graph tags, JSON-LD and a
-// <noscript> summary, then regenerates dist/sitemap.xml.
+// route's own <title>, description, canonical, Open Graph tags, JSON-LD and the
+// FULL page text as HTML (AI crawlers do not run JavaScript), then regenerates
+// dist/sitemap.xml.
 //
 //   /                      -> dist/index.html
 //   /about                 -> dist/about.html          (served at /about via cleanUrls)
@@ -15,7 +16,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { SITE, routes, NOT_FOUND, headFor, globalSchema, absUrl } from "../src/seo/siteConfig.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -32,14 +33,6 @@ const esc = (s) =>
 // JSON inside <script> must not contain "</script"
 const ldJson = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
 
-const navLinks = [
-  ["/", "Home"],
-  ["/services", "Services & pricing"],
-  ["/projects", "Projects"],
-  ["/about", "About"],
-  ["/contact", "Contact"],
-];
-
 function renderHead(route) {
   const h = headFor(route);
   const lines = [`<title>${esc(h.title)}</title>`];
@@ -53,24 +46,18 @@ function renderHead(route) {
   return lines.join("\n    ");
 }
 
-function renderNoscript(route) {
-  const links = navLinks.map(([href, label]) => `<a href="${href}">${label}</a>`).join(" · ");
-  return `<noscript>
-      <main style="max-width:720px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;background:#EAE6CD;color:#0a0a0a">
-        <h1>${esc(route.h1 || route.title)}</h1>
-        <p>${esc(route.description)}</p>
-        <nav>${links}</nav>
-        <p>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></p>
-      </main>
-    </noscript>`;
-}
+const ssrDir = path.join(root, "dist-ssr");
+const { render } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
 
-function renderPage(route) {
+async function renderPage(route) {
   const start = template.indexOf("<!--SEO:START-->");
   const end = template.indexOf("<!--SEO:END-->") + "<!--SEO:END-->".length;
+  const body = await render(route.path);
+  if (!/<h1[\s>]/.test(body)) throw new Error(`seo-prerender: no <h1> in ${route.path}`);
+  // Function replacement: page text may contain "$" characters
   return (template.slice(0, start) + renderHead(route) + template.slice(end)).replace(
-    "<!--SEO:NOSCRIPT-->",
-    renderNoscript(route)
+    '<div id="root"></div>',
+    () => `<div id="root" data-route="${route.path}">${body}</div>`
   );
 }
 
@@ -84,7 +71,7 @@ let count = 0;
 for (const route of [...routes, NOT_FOUND]) {
   const file = outFile(route.path);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, renderPage(route));
+  fs.writeFileSync(file, await renderPage(route));
   count++;
 }
 
@@ -112,3 +99,5 @@ ${urls}
 );
 
 console.log(`seo-prerender: wrote ${count} HTML pages + sitemap.xml (${routes.filter((r) => !r.noindex).length} URLs)`);
+
+fs.rmSync(ssrDir, { recursive: true, force: true });

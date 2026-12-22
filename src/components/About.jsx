@@ -618,7 +618,7 @@ const About = () => {
   "
 >
   <img
-    src="/me.jpeg"
+    src="/me.webp"
     alt="Chaitanya — Founder of Oddlambda"
     className="
       block
@@ -854,4 +854,4 @@ const About = () => {
   );
 };
 
-export default About;
+export default About;

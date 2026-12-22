@@ -2,7 +2,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowDownLeft } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Services = () => {
   const services = [
@@ -15,37 +16,56 @@ const Services = () => {
         "High-Converting Landing Pages",
         "Performance & Responsive Design",
       ],
+      links: [["Website development", "web-development"], ["Real estate websites", "real-estate-websites"]],
     },
     {
       id: "02.",
       title: "SaaS & Web Apps",
-      desc: "I build scalable web applications and SaaS platforms that turn complex business requirements into simple, powerful digital products. From customer-facing interfaces to complete admin-controlled systems, everything is built around the way your business operates.",
+      desc: "We build scalable web applications and SaaS platforms that turn complex business requirements into simple, powerful digital products. From customer-facing interfaces to complete admin-controlled systems, everything is built around the way your business operates.",
       deliverables: [
         "Web Applications",
         "SaaS Platforms",
         "Custom Admin Systems",
       ],
+      links: [["Custom software", "custom-software-development"]],
     },
     {
       id: "03.",
-      title: "E-Commerce & SEO",
-      desc: "Premium e-commerce experiences designed to turn browsing into buying. I create fast, mobile-first storefronts with intuitive shopping journeys, powerful integrations, and the technical foundations needed to help your business grow.",
+      title: "E-Commerce",
+      desc: "Premium e-commerce experiences designed to turn browsing into buying. We create fast, mobile-first storefronts with intuitive shopping journeys, powerful integrations, and the technical foundations needed to help your business grow.",
       deliverables: [
         "Custom E-Commerce Stores",
         "Shopify & Headless Commerce",
         "Payments & Store Integrations",
-        "Technical & On-Page SEO",
-        "Off-Page SEO & Performance",
+        "Product & Category SEO",
       ],
+      links: [["E-commerce development", "ecommerce-development"]],
     },
     {
       id: "04.",
       title: "AI & Automation",
-      desc: "Practical AI and automation solutions designed to eliminate repetitive work, streamline operations, and make your business more efficient. I integrate intelligent systems into existing workflows or build completely custom automation from the ground up.",
+      desc: "Practical AI and automation solutions designed to eliminate repetitive work, streamline operations, and make your business more efficient. We integrate intelligent systems into existing workflows or build completely custom automation from the ground up.",
       deliverables: [
         "AI Integrations",
         "Business Automation",
         "Custom AI Workflows",
+      ],
+      links: [["AI & automation", "ai-automation"]],
+    },
+    {
+      id: "05.",
+      title: "Digital Marketing",
+      desc: "Google Ads, Meta Ads and SEO run by the same team that builds your landing pages. We track calls, forms and sales, so you can see what each campaign brings back.",
+      deliverables: [
+        "Google Ads Management",
+        "Facebook & Instagram Ads",
+        "Technical, Local & Content SEO",
+      ],
+      links: [
+        ["Google Ads", "google-ads"],
+        ["Meta Ads", "meta-ads"],
+        ["SEO", "seo"],
+        ["All marketing", "digital-marketing"],
       ],
     },
   ];
@@ -229,7 +249,7 @@ const Services = () => {
                 "
               >
                 From a high-converting website to a complete digital
-                platform, I build technology around what your business
+                platform, we build technology around what your business
                 actually needs.
               </p>
 
@@ -531,6 +551,19 @@ const Services = () => {
                         </motion.div>
                       ))}
                     </div>
+
+                    <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+                      {service.links.map(([name, slug]) => (
+                        <Link
+                          key={slug}
+                          to={`/services/${slug}`}
+                          className="inline-flex items-center gap-1.5 text-[15px] font-bold text-[#EAE6CD] underline underline-offset-4 hover:text-white"
+                        >
+                          {name}
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -558,4 +591,4 @@ const Services = () => {
   );
 };
 
-export default Services;
+export default Services;

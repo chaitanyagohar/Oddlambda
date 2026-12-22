@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import Collapse from "../../components/Collapse";
 import { Link } from "react-router-dom";
 import {
   ArrowDownRight,
@@ -10,6 +11,7 @@ import {
   Minus,
   Check,
 } from "lucide-react";
+import { SERVICE_PAGES } from "../../seo/servicePages";
 
 const ServicesPage = () => {
   const [openPackage, setOpenPackage] = useState(null);
@@ -49,7 +51,7 @@ const ServicesPage = () => {
       id: "02",
       slug: "brand-ecosystem",
       name: "Brand Ecosystem",
-      priceINR: "₹19,999",
+      priceINR: "₹22,999",
       priceUSD: "$300",
       type: "Corporate / SaaS Website",
       description:
@@ -405,15 +407,7 @@ const ServicesPage = () => {
                     </div>
                   </div>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden"
-                      >
+                  <Collapse open={isOpen}>
                         {/* 
                           REMOVED: max-h-[280px] overflow-y-auto 
                           ADDED: Natural expansion with link to dynamic page 
@@ -448,9 +442,7 @@ const ServicesPage = () => {
                             </Link>
                           </div>
                         </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                      </Collapse>
                 </div>
               </motion.article>
             );
@@ -496,25 +488,17 @@ const ServicesPage = () => {
             </p>
 
             <div className="mt-12 grid grid-cols-1 border-t border-[#0a0a0a]/20 sm:grid-cols-2">
-              {[
-                "SaaS Platforms",
-                "AI Automation",
-                "CRM Systems",
-                "Business Automation",
-                "Web Applications",
-                "Custom Software",
-              ].map((item, index) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-4 border-b border-[#0a0a0a]/20 py-5"
+              {SERVICE_PAGES.map((item) => (
+                <Link
+                  key={item.slug}
+                  to={`/services/${item.slug}`}
+                  className="group flex items-center justify-between gap-4 border-b border-[#0a0a0a]/20 py-5 pr-4"
                 >
-                  <span className="font-mono text-[9px] text-[#0a0a0a]/35">
-                    {String(index + 1).padStart(2, "0")}
+                  <span className="font-corp text-[22px] font-bold uppercase leading-[1.1] tracking-[-0.02em] sm:text-[25px]">
+                    {item.name}
                   </span>
-                  <span className="font-corp text-[22px] font-bold uppercase tracking-[-0.02em] sm:text-[25px]">
-                    {item}
-                  </span>
-                </div>
+                  <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                </Link>
               ))}
             </div>
 
@@ -597,24 +581,11 @@ const ServicesPage = () => {
                   </span>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{
-                        duration: 0.45,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
-                      className="overflow-hidden"
-                    >
+                <Collapse open={isOpen}>
                       <p className="ml-[60px] max-w-[650px] pb-7 pr-8 font-medium text-[14px] leading-[1.5] text-[#EAE6CD]/50 md:ml-[112px] md:text-[16px]">
                         {faq.answer}
                       </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    </Collapse>
               </div>
             );
           })}
@@ -665,4 +636,4 @@ const ServicesPage = () => {
   );
 };
 
-export default ServicesPage;
+export default ServicesPage;

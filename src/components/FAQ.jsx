@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import Collapse from "./Collapse";
 import { Plus } from "lucide-react";
 
 const FAQ = () => {
@@ -259,27 +260,7 @@ const FAQ = () => {
                     EXPANDING ANSWER
                 ================================================== */}
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{
-                        height: 0,
-                        opacity: 0,
-                      }}
-                      animate={{
-                        height: "auto",
-                        opacity: 1,
-                      }}
-                      exit={{
-                        height: 0,
-                        opacity: 0,
-                      }}
-                      transition={{
-                        duration: 0.45,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
-                      className="overflow-hidden"
-                    >
+                <Collapse open={isOpen}>
                       <div
                         className="
                           grid
@@ -315,9 +296,7 @@ const FAQ = () => {
                           </p>
                         </div>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    </Collapse>
               </div>
             );
           })}

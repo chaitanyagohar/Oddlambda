@@ -114,7 +114,7 @@ export default function ContactPage() {
                 
                 <span className="relative z-10 flex items-center gap-2.5 transition-colors duration-300 group-hover:text-[#0a0a0a]">
                   <span className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-[2px] bg-[#EAE6CD] transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-110">
-                    <img src="/me.jpeg" className="h-full w-full object-cover" alt="Profile" />
+                    <img src="/me.webp" className="h-full w-full object-cover" alt="Profile" />
                   </span>
                   <span className="font-corp text-[12px] font-bold uppercase tracking-widest mt-0.5">
                     Book a Call

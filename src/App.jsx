@@ -11,6 +11,7 @@ import Footer from "./components/Footer";
 import CookieConsent from "./components/CookieConsent";
 import SmoothScroll from "./components/SmoothScroll";
 import Seo from "./components/Seo";
+import { SERVICE_PAGES } from "./seo/servicePages";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
@@ -20,6 +21,7 @@ const AboutPage = lazy(() => import("./app/about/page"));
 const ProjectsPage = lazy(() => import("./app/projects/page"));
 const ServicesPage = lazy(() => import("./app/services/page"));
 const PackagePage = lazy(() => import("./app/services/PackagePage"));
+const ServiceDetailPage = lazy(() => import("./app/services/ServiceDetailPage"));
 const ContactPage = lazy(() => import("./app/contact/page"));
 const ThankYouPage = lazy(() => import("./app/thank-you/page"));
 const PrivacyPage = lazy(() => import("./app/privacy/page"));
@@ -78,6 +80,13 @@ export default function App() {
             <Route path="/about" element={withFooter(<AboutPage />)} />
             <Route path="/projects" element={withFooter(<ProjectsPage />)} />
             <Route path="/services" element={withFooter(<ServicesPage />)} />
+            {SERVICE_PAGES.map(({ slug }) => (
+              <Route
+                key={slug}
+                path={`/services/${slug}`}
+                element={withFooter(<ServiceDetailPage key={slug} slug={slug} />)}
+              />
+            ))}
             {/* PackagePage renders its own FAQ, CTA and Footer */}
             <Route path="/services/:id" element={<PackagePage />} />
             <Route path="/contact" element={withFooter(<ContactPage />)} />

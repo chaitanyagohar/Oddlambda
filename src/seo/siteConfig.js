@@ -12,6 +12,8 @@
 // Plain JS only (no JSX) so Node can import it during the build.
 // ============================================================
 
+import { SERVICE_PAGES } from "./servicePages.js";
+
 export const SITE = {
   name: "OddLambda",
   url: "https://oddlambda.com",
@@ -46,7 +48,7 @@ export const PACKAGES = [
   {
     slug: "commerce-scale",
     name: "Commerce Scale",
-    priceINR: 32999,
+    priceINR: 29999,
     summary: "A complete e-commerce store with up to 200 products, Razorpay/Stripe payments and SEO. 5 revisions and 1 year of support.",
   },
 ];
@@ -61,23 +63,34 @@ const inr = (n) => `₹${n.toLocaleString("en-IN")}`;
 export const routes = [
   {
     path: "/",
-    title: "OddLambda — Premium Website Design & Development, Delhi",
+    title: "OddLambda | Websites, Software & Digital Marketing, Delhi",
     description:
-      "OddLambda designs and builds fast, conversion-focused websites, landing pages, e-commerce stores and web apps for brands in India and worldwide. From ₹7,999.",
+      "OddLambda builds websites, e-commerce stores and custom software, and runs Google and Meta Ads for businesses in Delhi and across India. From ₹7,999.",
     h1: "Premium Websites That Make Your Business Impossible to Ignore",
     changefreq: "weekly",
     priority: 1.0,
   },
   {
     path: "/services",
-    title: "Website Packages & Pricing | OddLambda",
+    title: "Services & Website Packages with Prices | OddLambda",
     description:
-      "Fixed-price website packages: Speed Launch landing pages from ₹7,999, Brand Ecosystem corporate & SaaS sites ₹22,999 and Commerce Scale e-commerce ₹32,999.",
+      "Fixed-price website packages: Speed Launch landing pages from ₹7,999, Brand Ecosystem corporate & SaaS sites ₹22,999 and Commerce Scale e-commerce ₹29,999.",
     h1: "Website Design & Development Services",
     breadcrumb: "Services",
     changefreq: "monthly",
     priority: 0.9,
   },
+  ...SERVICE_PAGES.map((p) => ({
+    path: `/services/${p.slug}`,
+    title: p.title,
+    description: p.description,
+    h1: p.name,
+    breadcrumb: p.name,
+    parent: { path: "/services", name: "Services" },
+    service: p,
+    changefreq: "monthly",
+    priority: 0.9,
+  })),
   ...PACKAGES.map((p) => ({
     path: `/services/${p.slug}`,
     title: `${p.name} — ${inr(p.priceINR)} Website Package | OddLambda`,
@@ -181,7 +194,7 @@ export function globalSchema() {
         image: absUrl(SITE.ogImage),
         email: SITE.email,
         description:
-          "Website design and development studio building premium websites, landing pages, e-commerce stores and web apps.",
+          "Website, software and digital marketing studio in Delhi. Builds websites, e-commerce stores, custom software and automation, and manages Google Ads, Meta Ads and SEO.",
         address: {
           "@type": "PostalAddress",
           addressLocality: SITE.city,
@@ -189,7 +202,7 @@ export function globalSchema() {
           addressCountry: SITE.country,
         },
         areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
-        priceRange: "₹7,999 – ₹32,999+",
+        priceRange: "₹7,999 – ₹29,999+",
         currenciesAccepted: "INR, USD",
         knowsAbout: [
           "Website design",
@@ -199,6 +212,11 @@ export function globalSchema() {
           "Next.js",
           "React",
           "UI/UX design",
+          "Custom software development",
+          "Business automation",
+          "Google Ads",
+          "Meta Ads",
+          "Digital marketing",
           "Technical SEO",
           "Real estate websites",
         ],
@@ -253,6 +271,24 @@ export function routeSchema(route) {
   });
 
   if (route.package) graph.push(serviceNode(route.package));
+  if (route.service) {
+    const p = route.service;
+    graph.push({
+      "@type": "Service",
+      name: p.name,
+      description: p.description,
+      serviceType: p.name,
+      url: absUrl(route.path),
+      provider: { "@id": `${SITE.url}/#organization` },
+      areaServed: { "@type": "Country", name: "India" },
+      ...(p.fromINR && {
+        offers: {
+          "@type": "Offer",
+          priceSpecification: { "@type": "PriceSpecification", minPrice: p.fromINR, priceCurrency: "INR" },
+        },
+      }),
+    });
+  }
   if (route.path === "/services") {
     graph.push({
       "@type": "OfferCatalog",

@@ -26,10 +26,10 @@ const Hero = () => {
   // ============================================================
 
   const projects = [
-    "/lords.png",
-    "/elitairs2.png",
-    "/concorde.png",
-    "/ckpc.png",
+    "/lords.webp",
+    "/elitairs2.webp",
+    "/concorde.webp",
+    "/ckpc.webp",
   ];
 
   // 4 identical sets for infinite dragging
@@ -390,7 +390,7 @@ const Hero = () => {
                         "
                       >
                         <img
-                          src="/me.jpeg"
+                          src="/me.webp"
                           className="
                             h-full
                             w-full
@@ -400,11 +400,9 @@ const Hero = () => {
                           fetchpriority="high"
                         />
                       </span>
-                    <a href="https://cal.com/solidate-jlocb2/15min" >
-                      <span className="font-corp text-[12px] font-bold uppercase tracking-widest sm:text-[13px]">
+                    <span className="font-corp text-[12px] font-bold uppercase tracking-widest sm:text-[13px]">
                         Book a Call
                       </span>
-                    </a>
 
                       <span
                         className="
@@ -595,7 +593,9 @@ const Hero = () => {
                         >
                           <img
                             src={src}
-                            alt={`Project ${idx}`}
+                            alt=""
+                            loading={idx % projects.length === 0 ? "eager" : "lazy"}
+                            decoding="async"
                             className="
                               h-[100%]
                               w-[100%]
@@ -735,7 +735,9 @@ const Hero = () => {
                         >
                           <img
                             src={src}
-                            alt={`Project ${idx}`}
+                            alt=""
+                            loading={idx % projects.length === 0 ? "eager" : "lazy"}
+                            decoding="async"
                             className="
                               h-[100%]
                               w-[100%]
@@ -889,7 +891,7 @@ const Hero = () => {
                         "
                       >
                         <img
-                          src="/me.jpeg"
+                          src="/me.webp"
                           className="
                             h-full
                             w-full
@@ -899,11 +901,9 @@ const Hero = () => {
                           fetchpriority="high"
                         />
                       </span>
-                    <a href="https://cal.com/solidate-jlocb2/15min" >
-                      <span className="flex h-5 items-center font-corp text-[11px] font-bold uppercase leading-none tracking-widest sm:h-6 sm:text-[12px]">
+                    <span className="flex h-5 items-center font-corp text-[11px] font-bold uppercase leading-none tracking-widest sm:h-6 sm:text-[12px]">
                         Book a Call
                       </span>
-                    </a>
                       <span
                         className="
                           transition-transform
@@ -1002,4 +1002,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+export default Hero;

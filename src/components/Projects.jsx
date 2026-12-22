@@ -22,42 +22,42 @@ const Projects = ({ headingLevel = "h2" }) => {
       title: "Lords & Co",
       meta: "2026, Real Estate",
       link: "https://lords.company",
-      image: "/lords.png",
+      image: "/lords.webp",
     },
     {
       id: "02",
       title: "Elitairs",
       meta: "2025, Real Estate",
       link: "https://elitairs.com",
-      image: "/elitairs2.png",
+      image: "/elitairs2.webp",
     },
     {
       id: "03",
       title: "Ashiya",
       meta: "2025, Interior Design",
       link: "https://ashiya.co.in/",
-      image: "/ashiya.png",
+      image: "/ashiya.webp",
     },
     {
       id: "04",
       title: "Concorde Eleve",
       meta: "2025, Real Estate",
       link: "https://concordegroup-eleve.com/",
-      image: "/concorde.png",
+      image: "/concorde.webp",
     },
     {
       id: "05",
       title: "Drootle",
       meta: "2025, Digital Marketing",
       link: "https://drootle.com",
-      image: "/drootle.png",
+      image: "/drootle.webp",
     },
     {
       id: "06",
       title: "Darvyn Digital",
       meta: "2026, Meta Campaign",
       link: "https://darvyn.in",
-      image: "/darvyn.png",
+      image: "/darvyn.webp",
     },
   ];
 
@@ -121,7 +121,7 @@ const Projects = ({ headingLevel = "h2" }) => {
             </div>
             <div className="flex flex-col gap-6">
               <p className="text-[#1A1512]/90 text-[16px] md:text-[18px] font-medium leading-[1.45]">
-                I've already helped clients from various industries move
+                We've already helped clients from various industries move
                 their businesses forward with custom digital solutions.
               </p>
             </div>
@@ -265,4 +265,4 @@ const Projects = ({ headingLevel = "h2" }) => {
   );
 };
 
-export default Projects;
+export default Projects;

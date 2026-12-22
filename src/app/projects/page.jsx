@@ -434,7 +434,7 @@ export default function ProjectsPage() {
                 "
               >
                 <img
-                  src="/me.jpeg"
+                  src="/me.webp"
                   alt="Founder"
                   className="
                     h-full
@@ -446,8 +446,7 @@ export default function ProjectsPage() {
                   "
                 />
               </span>
-<a  href="https://cal.com/solidate-jlocb2/15min" >
-              <span
+<span
                 className="
                   font-corp
                   text-[12px]
@@ -459,7 +458,6 @@ export default function ProjectsPage() {
               >
                 Book a Call
               </span>
-              </a>
 
               <span
                 className="
@@ -522,4 +520,4 @@ export default function ProjectsPage() {
       </section>
     </main>
   );
-}
+}

@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight, MessageSquareQuote } from "lucide-react";
 
 const ctaProjects = [
@@ -23,7 +23,7 @@ const ctaProjects = [
     name: "Urban Loft",
   },
   {
-    img: "/tree.jpg",
+    img: "/tree.webp",
     name: "Modernist",
   },
 ];
@@ -31,6 +31,8 @@ const ctaProjects = [
 const CTA = () => {
   const containerRef = useRef(null);
   const [hoveredCol, setHoveredCol] = useState(null);
+  // The video and hover photos are heavy, so they download only as the visitor scrolls near.
+  const near = useInView(containerRef, { once: true, margin: "800px 0px" });
 
   /* Cursor Motion */
   const mouseX = useMotionValue(0);
@@ -55,6 +57,7 @@ const CTA = () => {
       className="relative h-screen w-full overflow-hidden cursor-none bg-[#0a0a0a]"
     >
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        {near && (
         <video
           autoPlay
           loop
@@ -65,6 +68,7 @@ const CTA = () => {
         >
           <source src="/3968072-hd_1920_1080_24fps - Trim.webm" type="video/webm" />
         </video>
+        )}
       </div>
 
       {/* 1. Columns Grid */}
@@ -80,7 +84,7 @@ const CTA = () => {
             <div
               className={`absolute inset-0 bg-cover bg-center transition-all duration-500 
                 ${hoveredCol === index ? "opacity-100" : "opacity-0"}`}
-              style={{ backgroundImage: `url(${project.img})` }}
+              style={near ? { backgroundImage: `url(${project.img})` } : undefined}
             >
               <div className="absolute inset-0 bg-[#0a0a0a]/30" />
             </div>
@@ -148,4 +152,4 @@ const CTA = () => {
   );
 };
 
-export default CTA;
+export default CTA;

@@ -172,7 +172,7 @@ const Navbar = () => {
 
             <div className="relative z-10 w-9 h-9 rounded-full overflow-hidden shrink-0 bg-[#EAE6CD]/10 border border-[#EAE6CD]/20">
               <img 
-                src="/me.jpeg" 
+                src="/me.webp" 
                 alt=""
                 aria-hidden="true"
                 width="36"
@@ -280,4 +280,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default Navbar;

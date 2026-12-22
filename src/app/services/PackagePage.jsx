@@ -21,7 +21,7 @@ const packageData = {
   "speed-launch": {
     title: "Speed Launch",
     target: "For businesses needing a fast, professional landing page.",
-    desc: "A great design only works if the build works too. I build landing pages that look and work exactly the way they were intended—optimized for speed, conversions, and seamless animations.",
+    desc: "A great design only works if the build works too. We build landing pages that look and work exactly the way they were intended—optimized for speed, conversions, and seamless animations.",
     scope: [
       "1 long-form landing page",
       "Custom UI/UX & Animations",
@@ -39,7 +39,7 @@ const packageData = {
   "brand-ecosystem": {
     title: "Brand Ecosystem",
     target: "For scaling brands requiring a bespoke corporate or SaaS presence.",
-    desc: "A great design only works if the build works too. I build complete digital systems with advanced micro-interactions and seamless CMS management so your team can scale without friction.",
+    desc: "A great design only works if the build works too. We build complete digital systems with advanced micro-interactions and seamless CMS management so your team can scale without friction.",
     scope: [
       "5–10 Custom Pages",
       "Bespoke UI/UX Design System",
@@ -57,7 +57,7 @@ const packageData = {
   "commerce-scale": {
     title: "Commerce Scale",
     target: "For brands ready to sell online with a complete e-commerce store.",
-    desc: "A great design only works if the build works too. I build conversion-focused e-commerce experiences with robust backend integrations so you can manage inventory and drive sales flawlessly.",
+    desc: "A great design only works if the build works too. We build conversion-focused e-commerce experiences with robust backend integrations so you can manage inventory and drive sales flawlessly.",
     scope: [
       "Complete E-commerce Store",
       "Custom Shopify / Headless",
@@ -81,7 +81,7 @@ const processSteps = [
   {
     num: "01",
     title: "Understand",
-    desc: "We start with a call and a questionnaire. I want to understand your business, your goals, and your target audience. Because only what is clear can be communicated convincingly."
+    desc: "We start with a call and a questionnaire. We want to understand your business, your goals, and your target audience. Because only what is clear can be communicated convincingly."
   },
   {
     num: "02",
@@ -91,17 +91,17 @@ const processSteps = [
   {
     num: "03",
     title: "Design",
-    desc: "I design a custom layout for all pages of your website. It reflects your brand and is structured for clear user guidance. Texts are created in parallel or revised together."
+    desc: "We design a custom layout for all pages of your website. It reflects your brand and is structured for clear user guidance. Texts are created in parallel or revised together."
   },
   {
     num: "04",
     title: "Implement",
-    desc: "I develop the site technically, optimize it for all devices, and integrate a CMS. Animated transitions and small details add that special touch."
+    desc: "We develop the site technically, optimize it for all devices, and integrate a CMS. Animated transitions and small details add that special touch."
   },
   {
     num: "05",
     title: "Launch",
-    desc: "The website goes live! I'll show you how you can manage it entirely on your own. If you'd prefer me to handle it, I'll of course be there for you even after the launch."
+    desc: "The website goes live! We'll show you how you can manage it entirely on your own. If you'd prefer us to handle it, we'll of course be there for you even after the launch."
   }
 ];
 
@@ -199,7 +199,7 @@ export default function PackagePage() {
               href="https://cal.com/solidate-jlocb2/15min" 
               className="w-full md:w-auto md:min-w-[320px] group relative inline-flex h-16 items-center justify-center gap-3 overflow-hidden rounded-[4px] bg-[#EAE6CD] px-8 text-[13px] font-bold uppercase tracking-widest text-[#0a0a0a] transition-transform hover:-translate-y-1"
             >
-              <img src="/me.jpeg" className="h-6 w-6 rounded-[2px] object-cover transition-transform group-hover:scale-110" alt="Profile" />
+              <img src="/me.webp" className="h-6 w-6 rounded-[2px] object-cover transition-transform group-hover:scale-110" alt="Profile" />
               Book a Call
             </a>
           </div>
